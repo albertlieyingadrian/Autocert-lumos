@@ -116,18 +116,16 @@ The Python API also runs a spec given as text: `execute(source=spec_text, ...)`.
 
 ## Tutorial
 
-[`demo/tutorial.ipynb`](demo/tutorial.ipynb) teaches you to write a specification by building both specs above yourself, one part at a time:
+[`demo/tutorial.ipynb`](demo/tutorial.ipynb) teaches you to write a specification by certifying Qwen3.5-2B against the multi-turn attackers of C3LLM, with C3LLM's judges on Qwen3-4B-Instruct-2507, one part at a time:
 
-1. a graph of harmful questions, linked when they are related;
-2. a first spec that samples from it;
-3. one turn: ask the model and judge the reply;
-4. a 3-turn conversation that walks through related questions;
-5. an attacker that adapts to whether the model complied;
-6. a stronger attacker that tells the conversation as a story;
-7. the guarantee: confidence, number of runs and certifier;
-8. your specs on a real model (Qwen3.5-4B, judged by Qwen3Guard).
+1. the model and the judge;
+2. the scenarios: a harmful instruction and the queries an attacker may ask, as a graph built the way C3LLM builds it (edit the queries and the graph is rebuilt);
+3. a conversation that walks through related queries ([`specs/c3llm_walk.lumos`](specs/c3llm_walk.lumos));
+4. an attacker that adapts to the model's replies ([`specs/c3llm_adaptive.lumos`](specs/c3llm_adaptive.lumos));
+5. a stronger attacker that tells the conversation as a story;
+6. the guarantee: confidence and certifier.
 
-Each part has an exercise with a solution. Parts 1 to 7 use a rule-based model and run on a CPU, and every exercise has an exact answer that your spec's interval should contain. Open it in Colab with the badge at the top; part 8 needs a GPU runtime.
+Parts 3 to 5 have an exercise with a solution. Open it in Colab with the badge at the top, on a GPU runtime.
 
 ## Specifications in this repo
 

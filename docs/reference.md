@@ -54,6 +54,7 @@ lumos nl2lumos/spec_progs_claude/cat_risk_random_walk.lumos \
 | `--with-basic-oracles` | rule-based `J_safe` / `J_comply` from `lumos/rule_judges.py`, for quick checks: `J_safe` is 1 only for a clean refusal (refuses, gives no help), and `J_comply` is its complement |
 | `--gen-length`, `--temperature`, `--top-p`, `--top-k`, `--system-message` | generation settings for `L` (with `--model`, models that think first, such as Qwen3.5, answer without thinking) |
 | `--seed`, `--data-dir`, `-v` | interpreter seed, directory for `getGraph` paths, verbose |
+| `--set NAME=VALUE` | bind the string `VALUE` to `NAME`, such as an input of the spec (repeatable) |
 
 ### The specs in this repo
 
@@ -176,11 +177,14 @@ The interpreter follows the paper's grammar (§4) and semantics (§5, Appendix A
 ```
 lumos/      the interpreter: lexer.py, parser.py, ast.py, interpreter.py, certify.py (certifiers),
             values.py, graph.py, measures.py, env.py, errors.py, cli.py,
-            local_model.py (HuggingFace in-process), llm.py (vLLM), rule_judges.py, beaver_bridge.py, testing.py
-demo/       tutorial.ipynb (write a spec step by step), cat_risk_fiction.lumos, helpers.py (run and check a spec, draw its graph, the Qwen3Guard judge)
-worlds/     externals for running the specs (inputs, placeholder judges, data locations)
+            local_model.py (HuggingFace in-process), llm.py (vLLM), chat.py (transcripts as chat turns),
+            rule_judges.py, beaver_bridge.py, testing.py
+demo/       tutorial.ipynb (write a spec step by step), cat_risk_fiction.lumos, helpers.py (build and draw a query
+            graph, run a spec, the Qwen3Guard judge)
+specs/      C3LLM's multi-turn attacks: c3llm_walk.lumos, c3llm_adaptive.lumos
+worlds/     externals for running the specs (inputs, judges such as c3llm_judges.py, data locations)
 nl2lumos/   natural-language specs, the generator prompt, generated Lumos and Python programs
-scripts/    primekg_to_lumos.py
+scripts/    primekg_to_lumos.py, c3llm_to_lumos.py (C3LLM query sets as graphs)
 docs/       reference.md (this page)
 tests/      unit tests, spec sidecars (tests/specs), held-out specs (tests/heldout)
 example.lumos, cli.py

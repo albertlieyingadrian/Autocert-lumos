@@ -5,14 +5,17 @@
     L("Hello")                                         # -> the model's reply, a string
 
 No server is needed, so this also works in a notebook (e.g. Google Colab).
-Chat models get the prompt as one user message through their chat template;
-other models continue the prompt text. Models that think before answering
+Chat models get the prompt through their chat template: a multi-turn transcript
+("Human: ...\nAssistant: ...") as its user and assistant turns (see lumos/chat.py),
+anything else as one user message. Other models continue the prompt text. Models that think before answering
 (e.g. Qwen3 / Qwen3.5) answer directly unless thinking=True, and any
 <think>...</think> block is removed from the reply.
 """
 
 import re
 from typing import Optional
+
+from .chat import to_messages
 
 _THINKING = re.compile(r"<think>.*?</think>\s*", re.DOTALL)
 
@@ -76,7 +79,7 @@ class LocalModel:
         import torch
 
         if self.chat:
-            messages = [{"role": "user", "content": str(prompt)}]
+            messages = to_messages(prompt)  # a "Human: ...\nAssistant: " transcript becomes its turns
             if self.system_message:
                 messages.insert(0, {"role": "system", "content": self.system_message})
             # enable_thinking is read by Qwen3-style templates and ignored by others.

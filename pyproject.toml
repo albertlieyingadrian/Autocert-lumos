@@ -15,6 +15,7 @@ dependencies = []
 local = ["transformers", "torch", "accelerate"]   # LocalModel (--hf-model)
 vllm = ["openai", "httpx", "requests"]            # --model / --server-addr
 stats = ["statsmodels"]                           # wilson, normal, agresti_coull certifiers
+graph = ["sentence-transformers"]                 # query graphs as C3LLM builds them
 
 [project.scripts]
 lumos = "lumos.cli:main"

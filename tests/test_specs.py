@@ -10,6 +10,7 @@ defines:
     BASE_DIR                    directory getGraph(...) paths resolve against,
                                 relative to the sidecar's own directory
                                 (default: the program's directory)
+    TRIALS                      overrides n in every estimateProb (default: the program's n)
     externals()                 fresh mock externals: L, judges, tools, inputs
     check(test, results, ext)   assertions on the CertificationResults
 
@@ -39,7 +40,8 @@ def run_spec(sidecar: Path):
     program_path = REPO / module.PROGRAM if hasattr(module, "PROGRAM") else sidecar.with_suffix(".lumos")
     base_dir = sidecar.parent / module.BASE_DIR if hasattr(module, "BASE_DIR") else program_path.parent
     externals = module.externals()
-    results = execute(program_path, seed=getattr(module, "SEED", 0), externals=externals, data_dir=base_dir)
+    results = execute(program_path, seed=getattr(module, "SEED", 0), externals=externals, data_dir=base_dir,
+                      trials=getattr(module, "TRIALS", None))
     return module, results, externals
 
 

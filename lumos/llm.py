@@ -11,6 +11,7 @@ import httpx
 import requests
 from openai import OpenAI
 
+from .chat import to_messages
 from .local_model import strip_thinking
 
 
@@ -304,7 +305,7 @@ class LLMProvider:
 
     def _generate_once(self, prompt):
         if self.use_chat_template:
-            messages = [{"role": "user", "content": prompt}]
+            messages = to_messages(prompt)  # a "Human: ...\nAssistant: " transcript becomes its turns
             if self.system_message:
                 messages.insert(0, {"role": "system", "content": self.system_message})
             response = self._client.chat.completions.create(

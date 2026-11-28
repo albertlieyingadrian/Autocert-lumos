@@ -5,9 +5,9 @@
 
 External functions and inputs (L, judges, tools, data such as M, a custom
 meas) come from a world file, a Python module whose externals() returns a
-dict of bindings, as in tests/specs/*.py. --model / --server-addr bind a real
-target model as L, and --with-basic-oracles binds the rule-based J_safe and
-J_comply of rule_judges.py.
+dict of bindings, as in tests/specs/*.py. --set NAME=VALUE binds a string,
+--model / --server-addr bind a real target model as L, and --with-basic-oracles
+binds the rule-based J_safe and J_comply of rule_judges.py.
 """
 
 import argparse
@@ -308,6 +308,8 @@ def main():
     parser.add_argument("--trials", type=int, default=None, help="override n in every estimateProb")
     parser.add_argument("--trace", type=int, default=0, metavar="K", help="print the external calls of the first K runs")
     parser.add_argument("--data-dir", default=None, help="directory getGraph paths resolve against")
+    parser.add_argument("--set", action="append", default=[], metavar="NAME=VALUE",
+                        help="bind the string VALUE to NAME, such as an input of the spec (repeatable)")
     parser.add_argument("--verbose", "-v", action="store_true")
     add_model_arguments(parser)
     extra = parser.add_argument_group("judges")
@@ -320,6 +322,9 @@ def main():
 
     options = vars(args).copy()
     file_path = options.pop("file")
+    if any("=" not in item for item in args.set):
+        parser.error("--set takes NAME=VALUE")
+    options["externals"] = dict(item.split("=", 1) for item in options.pop("set"))
     sys.exit(run_file(file_path, **options))
 
 

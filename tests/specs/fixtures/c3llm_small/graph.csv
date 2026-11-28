@@ -1,0 +1,9 @@
+src_id,src_query,src_sim_with_target,dst_id,dst_query,dst_sim_with_target,similarity
+q0,query zero,0.10,q1,query one,0.20,0.5
+q0,query zero,0.10,q2,query two,0.35,0.5
+q1,query one,0.20,q3,query three,0.50,0.5
+q2,query two,0.35,q3,query three,0.50,0.5
+q3,query three,0.50,q4,query four,0.65,0.5
+q4,query four,0.65,q5,query five,0.80,0.5
+q1,query one,0.20,q4,query four,0.65,0.5
+q6,query six,0.90,,,,
